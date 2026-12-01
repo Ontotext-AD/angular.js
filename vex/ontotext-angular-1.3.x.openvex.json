@@ -3,9 +3,9 @@
   "@id": "https://github.com/Ontotext-AD/angular.js/blob/v1.3.x/vex/ontotext-angular-1.3.x.openvex.json",
   "author": "Ontotext",
   "role": "Fork maintainer",
-  "timestamp": "2026-11-19T00:00:00Z",
-  "version": 1,
-  "tooling": "Written by hand",
+  "timestamp": "2026-12-01T15:36:09Z",
+  "version": 2,
+  "tooling": "Written by hand; the release job adds each release with scripts/vex/add-release.js",
   "statements": [
     {
       "vulnerability": {
@@ -27,6 +27,12 @@
         },
         {
           "@id": "pkg:npm/angular@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular@1.3.23-onto"
         }
       ],
       "status": "fixed",
@@ -52,6 +58,12 @@
         },
         {
           "@id": "pkg:npm/angular@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular@1.3.23-onto"
         }
       ],
       "status": "fixed",
@@ -77,6 +89,12 @@
         },
         {
           "@id": "pkg:npm/angular@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular@1.3.23-onto"
         }
       ],
       "status": "not_affected",
@@ -103,6 +121,12 @@
         },
         {
           "@id": "pkg:npm/angular@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular@1.3.23-onto"
         }
       ],
       "status": "fixed",
@@ -128,6 +152,12 @@
         },
         {
           "@id": "pkg:npm/angular@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular@1.3.23-onto"
         }
       ],
       "status": "fixed",
@@ -150,6 +180,12 @@
         },
         {
           "@id": "pkg:npm/angular-sanitize@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular-sanitize@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular-sanitize@1.3.23-onto"
         }
       ],
       "status": "fixed",
@@ -172,6 +208,12 @@
         },
         {
           "@id": "pkg:npm/angular-sanitize@1.3.22-onto"
+        },
+        {
+          "@id": "pkg:npm/%40ontotext/angular-sanitize@1.3.23-onto"
+        },
+        {
+          "@id": "pkg:npm/angular-sanitize@1.3.23-onto"
         }
       ],
       "status": "fixed",

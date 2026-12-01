@@ -111,7 +111,7 @@ module.exports = function(grunt) {
         reporterOutput: ''
       },
       node: {
-        files: { src: ['*.js', 'lib/**/*.js'] },
+        files: { src: ['*.js', 'lib/**/*.js', 'scripts/vex/*.js'] },
       },
       tests: {
         files: { src: 'test/**/*.js' },

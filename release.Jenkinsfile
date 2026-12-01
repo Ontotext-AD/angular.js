@@ -1,7 +1,7 @@
 @Library('ontotext-platform@v0.1.51') _
 
-// Releases the @ontotext/angular* npm packages: sets RELEASE_VERSION in package.json, builds them with
-// `grunt package` into build/npm/<package>, publishes each one, then commits, tags v<version> and pushes.
+// Releases the @ontotext/angular* npm packages: sets RELEASE_VERSION in package.json, adds it to the VEX document,
+// builds them with `grunt package` into build/npm/<package>, publishes each one, then commits, tags v<version> and pushes.
 pipeline {
     agent {
         label 'aws-large'
@@ -80,6 +80,8 @@ pipeline {
                 sh '''
                     node -e "var fs = require('fs'); var pkg = JSON.parse(fs.readFileSync('package.json')); pkg.version = process.argv[1]; fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\\n');" "$RELEASE_VERSION"
                 '''
+                // Before the build, so that @ontotext/angular ships the document that the release commits.
+                sh 'node scripts/vex/add-release.js "$RELEASE_VERSION"'
                 sh 'npm install --loglevel warn'
                 sh 'grunt package --no-color'
 
@@ -93,6 +95,8 @@ pipeline {
                             exit 1
                         fi
                     done
+                    cmp vex/ontotext-angular-1.3.x.openvex.json build/npm/angular/vex/ontotext-angular-1.3.x.openvex.json \\
+                        || { echo "ERROR: build/npm/angular does not ship the updated VEX document"; exit 1; }
                 '''
             }
         }
@@ -152,7 +156,7 @@ pipeline {
                     sh 'git config user.name "$GIT_USER"'
                     sh 'git config user.email "$GIT_USER@users.noreply.github.com"'
 
-                    sh 'git add package.json'
+                    sh 'git add package.json vex/ontotext-angular-1.3.x.openvex.json'
                     sh 'git commit -m "Release $RELEASE_VERSION"'
                     sh 'git tag -a "v$RELEASE_VERSION" -m "Release v$RELEASE_VERSION"'
 

@@ -20,9 +20,10 @@ Each package holds the `.js`, `.min.js` and `.min.js.map` files of its module, a
 that works with `require()` the same way as in the upstream `angular*` packages.
 
 `@ontotext/angular` also holds the fork's VEX document, `vex/ontotext-angular-1.3.x.openvex.json`
-(see [SECURITY.md](SECURITY.md)). The build adds the package version to the products of every
-statement, so the document always names the version it ships with. A new finding that the fork
-fixes gets its statement in [`vex/`](vex/) in the same change as the fix.
+(see [SECURITY.md](SECURITY.md)). The release job adds the released version to the products of
+every `fixed` and `not_affected` statement with `scripts/vex/add-release.js`, and commits the document
+with the release, so it always names the version it ships with. A new finding that the fork fixes gets its statement
+in [`vex/`](vex/) in the same change as the fix.
 
 ### Versioning
 
