@@ -49,6 +49,8 @@ pipeline {
                     steps {
                         sh 'grunt test:unit --browsers Firefox --reporters dots,junit --no-color --no-colors'
                         sh 'grunt test:promises-aplus --no-color'
+                        // The release job adds each release to the VEX document with lib/vex.
+                        sh 'node_modules/.bin/jasmine-node lib/vex'
                     }
                     post {
                         always {
